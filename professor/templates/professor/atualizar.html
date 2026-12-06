@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar Professor</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'cadastrar_professores' %}">Cadastrar</a> |
+        <a href="{% url 'listar_professores' %}">Listar Professores</a> |
+        <a href="{% url 'pesquisar_professores' %}">Pesquisar Professor</a>
+    </nav>
+
+    <h1>Atualizar Professor</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Nome:</label><br>
+        <input type="text" name="nome" value="{{ professor.nome }}" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" value="{{ professor.email }}" required><br><br>
+
+        <label>Telefone:</label><br>
+        <input type="text" name="telefone" value="{{ professor.telefone }}" required><br><br>
+
+        <label>Endereço:</label><br>
+        <input type="text" name="endereco" value="{{ professor.endereco }}" required><br><br>
+
+        <label>Matrícula:</label><br>
+        <input type="text" name="matricula" value="{{ professor.matricula }}"><br><br>
+
+        <label>CPF:</label><br>
+        <input type="text" name="cpf" value="{{ professor.cpf }}"><br><br>
+
+        <button type="submit">Salvar alterações</button>
+        <a href="{% url 'pesquisar_professores' %}">Cancelar</a>
+    </form>
+</body>
+</html>

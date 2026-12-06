@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir Livro</title>
+</head>
+<body>
+    <h1>Excluir Livro</h1>
+
+    <p>Tem certeza que deseja excluir o livro <strong>{{ livro.nome }}</strong>?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Sim, excluir</button>
+        <a href="{% url 'pesquisar_livros' %}">Cancelar</a>
+    </form>
+</body>
+</html>

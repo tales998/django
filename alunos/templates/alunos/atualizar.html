@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/pesquisar.css'%}" >
+</head>
+    <title>Atualizar Aluno</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'cadastrar_alunos' %}">Cadastrar</a> |
+        <a href="{% url 'listar_alunos' %}">Listar Alunos</a> |
+        <a href="{% url 'pesquisar_alunos' %}">Pesquisar Aluno</a>
+    </nav>
+
+    <h1>Atualizar Aluno</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Nome:</label><br>
+        <input type="text" name="nome" value="{{ aluno.nome }}" required><br><br>
+
+        <label>Idade:</label><br>
+        <input type="number" name="idade" value="{{ aluno.idade }}" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" value="{{ aluno.email }}" required><br><br>
+
+        <label>Telefone:</label><br>
+        <input type="text" name="telefone" value="{{ aluno.telefone }}" required><br><br>
+
+        <label>Endereço:</label><br>
+        <input type="text" name="endereco" value="{{ aluno.endereco }}" required><br><br>
+
+        <label>Matrícula:</label><br>
+        <input type="text" name="matricula" value="{{ aluno.matricula }}"><br><br>
+
+        <label>CPF:</label><br>
+        <input type="text" name="cpf" value="{{ aluno.cpf }}"><br><br>
+
+        <label>CNH:</label><br>
+        <input type="text" name="cnh" value="{{ aluno.cnh }}"><br><br>
+
+        <button type="submit">Salvar alterações</button>
+        <a href="{% url 'pesquisar_alunos' %}">Cancelar</a>
+    </form>
+</body>
+</html>

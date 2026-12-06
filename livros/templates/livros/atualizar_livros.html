@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar Livro</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'cadastrar_livros' %}">Cadastrar</a> |
+        <a href="{% url 'listar_livros' %}">Listar Livros</a> |
+        <a href="{% url 'pesquisar_livros' %}">Pesquisar Livro</a>
+    </nav>
+
+    <h1>Atualizar Livro</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Nome:</label><br>
+        <input type="text" name="nome" value="{{ livro.nome }}" required><br><br>
+
+        <label>Autor:</label><br>
+        <input type="text" name="autor" value="{{ livro.autor }}" required><br><br>
+
+        <label>Gênero:</label><br>
+        <input type="text" name="genero" value="{{ livro.genero }}" required><br><br>
+
+        <label>Ano:</label><br>
+        <input type="number" name="ano" value="{{ livro.ano }}" required><br><br>
+
+        <label>Editora:</label><br>
+        <input type="text" name="editora" value="{{ livro.editora }}" required><br><br>
+
+        <label>ISBN:</label><br>
+        <input type="text" name="isbn" value="{{ livro.isbn }}"><br><br>
+
+        <button type="submit">Salvar alterações</button>
+        <a href="{% url 'pesquisar_livros' %}">Cancelar</a>
+    </form>
+</body>
+</html>

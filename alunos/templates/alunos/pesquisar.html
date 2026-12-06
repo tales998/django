@@ -1,0 +1,59 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"  href="{% static 'css/pesquisar.css'%}">
+    <title>Pesquisar Alunos</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'cadastrar_alunos' %}">Cadastrar</a> |
+        <a href="{% url 'listar_alunos' %}">Listar Alunos</a> |
+        <a href="{% url 'pesquisar_alunos' %}">Pesquisar Aluno</a>
+    </nav>
+
+    <h1>Pesquisar Alunos</h1>
+
+    <form method="GET" action="{% url 'pesquisar_alunos' %}">
+        <input type="text" name="q" value="{{ termo }}" placeholder="Digite o nome do aluno...">
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <br>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Matrícula</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+                <tr>
+                    <td>{{ aluno.nome }}</td>
+                    <td>{{ aluno.idade }}</td>
+                    <td>{{ aluno.email }}</td>
+                    <td>{{ aluno.telefone }}</td>
+                    <td>{{ aluno.matricula }}</td>
+                    <td>
+                        <a href="{% url 'atualizar_aluno' aluno.id %}">Editar</a> |
+                        <a href="{% url 'deletar_aluno' aluno.id %}">Excluir</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6">Nenhum aluno encontrado.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

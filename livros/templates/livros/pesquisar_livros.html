@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/pesquisar.css'%}" >
+    <title>Pesquisar Livros</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'cadastrar_livros' %}">Cadastrar</a> |
+        <a href="{% url 'listar_livros' %}">Listar Livros</a> |
+    </nav>
+
+    <h1>Pesquisar Livros</h1>
+
+    <form method="GET" action="{% url 'pesquisar_livros' %}">
+        <input type="text" name="q" value="{{ termo }}" placeholder="Digite o nome do livro...">
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <br>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Autor</th>
+                <th>Gênero</th>
+                <th>Ano</th>
+                <th>Editora</th>
+                <th>ISBN</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livro in livros %}
+                <tr>
+                    <td>{{ livro.nome }}</td>
+                    <td>{{ livro.autor }}</td>
+                    <td>{{ livro.genero }}</td>
+                    <td>{{ livro.ano }}</td>
+                    <td>{{ livro.editora }}</td>
+                    <td>{{ livro.isbn }}</td>
+                    <td>
+                        <a href="{% url 'atualizar_livros' livro.id %}">Editar</a> |
+                        <a href="{% url 'deletar_livros' livro.id %}">Excluir</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7">Nenhum livro encontrado.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
