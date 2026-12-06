@@ -46,7 +46,7 @@ def atualizar(request, id):
         livro.save()
         return redirect("pesquisar_livros")
 
-    return render(request, "livros/atualizar.html", {"livro": livro})
+    return render(request, "livros/atualizar_livros.html", {"livro": livro})
 
 
 def deletar(request, id):
@@ -56,4 +56,4 @@ def deletar(request, id):
         livro.delete()
         return redirect("pesquisar_livros")
 
-    return render(request, "livros/deletar.html", {"livro": livro})
+    return render(request, "livros/deletar_livros.html", {"livro": livro})
